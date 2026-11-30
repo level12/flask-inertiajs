@@ -38,9 +38,9 @@ def audit(session: nox.Session):
     )
 
 
-@nox.session
+@nox.session(default=False)
 def build(session: nox.Session):
-    output_dir = Path(environ['FLASK_INERTIAJS_DIST_DIR'])
+    output_dir = Path(environ.get('FLASK_INERTIAJS_DIST_DIR', 'dist'))
     uv_sync(session)
     session.run('python', '-m', 'build', '--outdir', output_dir)
     session.run('twine', 'check', *output_dir.glob('*'))
